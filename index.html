@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>김도윤 | Frontend Developer</title>
+<meta name="description" content="프론트엔드 개발자 김도윤의 포트폴리오 사이트" />
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Pretendard', 'Noto Sans KR', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#eff6ff',
+            100: '#dbeafe',
+            400: '#60a5fa',
+            500: '#3b82f6',
+            600: '#2563eb',
+            700: '#1d4ed8',
+          },
+        },
+        animation: {
+          'fade-up': 'fadeUp 0.6s ease-out both',
+          'blob': 'blob 8s infinite',
+        },
+        keyframes: {
+          fadeUp: {
+            '0%': { opacity: 0, transform: 'translateY(16px)' },
+            '100%': { opacity: 1, transform: 'translateY(0)' },
+          },
+          blob: {
+            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+            '33%': { transform: 'translate(20px, -30px) scale(1.1)' },
+            '66%': { transform: 'translate(-15px, 15px) scale(0.95)' },
+          },
+        },
+      },
+    },
+  }
+</script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+
+<!-- ===== Navigation ===== -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-white/70 dark:bg-gray-950/70 border-b border-gray-200/60 dark:border-gray-800/60">
+  <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#home" class="text-2xl font-bold tracking-tight text-brand-600 dark:text-brand-400">D. Kim</a>
+
+    <ul class="hidden md:flex items-center gap-8 text-base font-medium">
+      <li><a href="#home" class="nav-link">홈</a></li>
+      <li><a href="#about" class="nav-link">소개</a></li>
+      <li><a href="#skills" class="nav-link">기술 스택</a></li>
+      <li><a href="#projects" class="nav-link">프로젝트</a></li>
+      <li><a href="#contact" class="nav-link">연락처</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" aria-label="다크모드 전환" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+        <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+        <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+      </button>
+      <button id="menu-toggle" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-base font-medium">
+      <li><a href="#home" class="nav-link">홈</a></li>
+      <li><a href="#about" class="nav-link">소개</a></li>
+      <li><a href="#skills" class="nav-link">기술 스택</a></li>
+      <li><a href="#projects" class="nav-link">프로젝트</a></li>
+      <li><a href="#contact" class="nav-link">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section id="home" class="relative overflow-hidden min-h-screen flex items-center pt-24">
+  <div class="absolute -top-20 -right-20 w-96 h-96 bg-brand-400/30 dark:bg-brand-500/20 rounded-full blur-3xl animate-blob"></div>
+  <div class="absolute bottom-0 -left-20 w-96 h-96 bg-cyan-300/30 dark:bg-cyan-500/10 rounded-full blur-3xl animate-blob" style="animation-delay:2s"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="animate-fade-up">
+      <p class="text-brand-600 dark:text-brand-400 font-semibold mb-3">안녕하세요 👋</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        김도윤입니다<br />
+        <span class="text-brand-600 dark:text-brand-400">프론트엔드 개발자</span>예요.
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-8 max-w-md">
+        사용자 경험을 고민하며 코드를 짜는 프론트엔드 개발자입니다.
+        빠르고 접근성 좋은 인터페이스를 만드는 데 관심이 많고,
+        새로운 기술을 배우고 적용하는 과정을 즐깁니다.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects" class="px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-medium shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5">
+          포트폴리오 보기
+        </a>
+        <a href="#contact" class="px-6 py-3 rounded-full border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium transition-all hover:-translate-y-0.5">
+          연락하기
+        </a>
+      </div>
+    </div>
+
+    <div class="flex justify-center md:justify-end animate-fade-up" style="animation-delay:0.15s">
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 blur-2xl opacity-40"></div>
+        <div class="relative w-full h-full rounded-full bg-gradient-to-br from-brand-500 to-cyan-600 flex items-center justify-center text-white text-7xl font-bold shadow-2xl ring-4 ring-white dark:ring-gray-900">
+          DK
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about" class="py-24 border-t border-gray-200 dark:border-gray-800 bg-blue-50/60 dark:bg-gray-800/40">
+  <div class="max-w-4xl mx-auto px-6 text-center reveal">
+    <h2 class="section-title">소개</h2>
+    <p class="mt-6 text-gray-600 dark:text-gray-400 text-lg leading-loose">
+      3년차 프론트엔드 개발자로, React와 TypeScript를 주력으로 사용합니다.
+      디자인 시스템 구축과 성능 최적화에 특히 관심이 많으며,
+      팀원들과 함께 좋은 제품을 만드는 과정에서 큰 보람을 느낍니다.
+      최근에는 웹 접근성과 애니메이션 인터랙션을 깊이 공부하고 있습니다.
+    </p>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section id="skills" class="py-24 bg-white dark:bg-gray-900/40 border-t border-gray-200 dark:border-gray-800">
+  <div class="max-w-6xl mx-auto px-6 reveal">
+    <h2 class="section-title text-center">기술 스택</h2>
+    <p class="text-center text-gray-500 dark:text-gray-400 mt-3 mb-14">주로 다루는 기술들이에요.</p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
+      <!-- skill cards -->
+      <div class="skill-card"><span class="text-3xl">🟧</span><span>HTML5</span></div>
+      <div class="skill-card"><span class="text-3xl">🟦</span><span>CSS3</span></div>
+      <div class="skill-card"><span class="text-3xl">🟨</span><span>JavaScript</span></div>
+      <div class="skill-card"><span class="text-3xl">🔷</span><span>TypeScript</span></div>
+      <div class="skill-card"><span class="text-3xl">⚛️</span><span>React</span></div>
+      <div class="skill-card"><span class="text-3xl">▲</span><span>Next.js</span></div>
+      <div class="skill-card"><span class="text-3xl">🎨</span><span>Tailwind CSS</span></div>
+      <div class="skill-card"><span class="text-3xl">🐙</span><span>Git / GitHub</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section id="projects" class="py-24 border-t border-gray-200 dark:border-gray-800">
+  <div class="max-w-6xl mx-auto px-6 reveal">
+    <h2 class="section-title text-center">프로젝트</h2>
+    <p class="text-center text-gray-500 dark:text-gray-400 mt-3 mb-14">직접 만들어본 프로젝트들이에요.</p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Project 1 -->
+      <article class="project-card">
+        <div class="h-40 bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white text-4xl font-bold">
+          🛒
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-lg mb-2">쇼핑몰 프론트엔드</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            React와 Zustand로 구현한 반응형 이커머스 클론 프로젝트. 장바구니, 필터링, 결제 플로우를 구현했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Zustand</span>
+          </div>
+          <div class="flex gap-4 text-sm font-medium">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 hover:underline">GitHub →</a>
+            <a href="#" class="text-brand-600 dark:text-brand-400 hover:underline">데모 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card">
+        <div class="h-40 bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white text-4xl font-bold">
+          📋
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-lg mb-2">협업 To-Do 앱</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            실시간 동기화가 가능한 팀 할 일 관리 웹앱. 드래그 앤 드롭 칸반 보드를 직접 구현했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag">Next.js</span><span class="tag">Firebase</span><span class="tag">DnD Kit</span>
+          </div>
+          <div class="flex gap-4 text-sm font-medium">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 hover:underline">GitHub →</a>
+            <a href="#" class="text-brand-600 dark:text-brand-400 hover:underline">데모 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card">
+        <div class="h-40 bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white text-4xl font-bold">
+          📊
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-lg mb-2">데이터 대시보드</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            공공 데이터를 시각화하는 관리자 대시보드. Chart.js로 다양한 인터랙티브 차트를 구현했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag">JavaScript</span><span class="tag">Chart.js</span><span class="tag">REST API</span>
+          </div>
+          <div class="flex gap-4 text-sm font-medium">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 hover:underline">GitHub →</a>
+            <a href="#" class="text-brand-600 dark:text-brand-400 hover:underline">데모 →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="py-24 bg-white dark:bg-gray-900/40 border-t border-gray-200 dark:border-gray-800">
+  <div class="max-w-2xl mx-auto px-6 text-center reveal">
+    <h2 class="section-title">연락처</h2>
+    <p class="text-gray-600 dark:text-gray-400 mt-4 mb-10">
+      새로운 기회나 협업 제안은 언제든 환영합니다. 편하게 연락 주세요!
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-8">
+      <a href="mailto:doyun.kim@example.com" class="contact-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0a2.25 2.25 0 0 0-2.25-2.25h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+        doyun.kim@example.com
+      </a>
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-btn">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.469-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.804 5.624-5.475 5.92.43.372.823 1.102.823 2.222 0 1.604-.014 2.897-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+        github.com/yourusername
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="py-8 border-t border-gray-200 dark:border-gray-800">
+  <p class="text-center text-sm text-gray-500 dark:text-gray-500">
+    © <span id="year"></span> 김도윤. All rights reserved.
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
